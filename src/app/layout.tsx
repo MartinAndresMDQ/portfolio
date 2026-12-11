@@ -3,19 +3,12 @@ import { Header } from "@/components/layout/Header";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { profile } from "@/data/profile";
 import type { Metadata } from "next";
-import { JetBrains_Mono, Source_Sans_3, Syne } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
-
-const sourceSans = Source_Sans_3({
+const inter = Inter({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
 });
 
 const jetbrains = JetBrains_Mono({
@@ -24,32 +17,37 @@ const jetbrains = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
+const title = `${profile.name} · ${profile.role}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://martin-lencina.vercel.app"),
   title: {
-    default: `${profile.name} · ${profile.role}`,
+    default: title,
     template: `%s · ${profile.name}`,
   },
   description: profile.headline,
   keywords: [
-    "Senior Full Stack Developer",
+    "Senior Software Engineer",
+    "Backend",
+    "Full Stack",
+    "Fintech",
     "Java",
     "Go",
-    "React",
-    "Angular",
+    "Spring Boot",
+    "Kafka",
     "Martín Lencina",
     "Portfolio",
   ],
   authors: [{ name: profile.name, url: profile.linkedin }],
   openGraph: {
-    title: `${profile.name} · ${profile.role}`,
+    title,
     description: profile.headline,
     type: "website",
     locale: "es_AR",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} · ${profile.role}`,
+    title,
     description: profile.headline,
   },
   robots: { index: true, follow: true },
@@ -60,9 +58,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${syne.variable} ${sourceSans.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${inter.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">
+      <body className="flex min-h-full flex-col font-sans">
         <ThemeProvider>
           <Header />
           <main className="flex-1">{children}</main>

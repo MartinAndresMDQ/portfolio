@@ -1,138 +1,89 @@
-"use client";
-
+import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
 import { profile } from "@/data/profile";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, Download } from "lucide-react";
+import { ArrowDown, Download, MapPin } from "lucide-react";
 
 export function Hero() {
-  const reduce = useReducedMotion();
-
-  const item = (delay: number) =>
-    reduce
-      ? undefined
-      : {
-          initial: { opacity: 0, y: 22 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] as const },
-        };
-
   return (
-    <section
-      id="top"
-      className="relative isolate min-h-[100svh] overflow-hidden bg-hero-wash pt-16"
-      aria-labelledby="hero-name"
-    >
-      <div className="pointer-events-none absolute inset-0 bg-grid" aria-hidden />
-
-      {/* Soft floating orbs */}
-      <div
-        className="pointer-events-none absolute -left-24 top-24 size-72 rounded-full bg-accent/20 blur-3xl dark:bg-accent/15"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute -right-16 bottom-10 size-80 rounded-full bg-accent-secondary/25 blur-3xl dark:bg-accent-secondary/20"
-        aria-hidden
-      />
-
-      {/* Tech structure motif */}
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[50%] lg:block"
-        aria-hidden
-      >
-        <div className="absolute inset-0 bg-gradient-to-l from-background/40 via-transparent to-transparent" />
-        <svg
-          className="absolute inset-0 h-full w-full opacity-40 dark:opacity-30"
-          viewBox="0 0 600 800"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <rect x="80" y="120" width="180" height="120" stroke="currentColor" className="text-border" strokeWidth="1.5" />
-          <rect x="300" y="180" width="160" height="90" stroke="currentColor" className="text-border" strokeWidth="1.5" />
-          <rect x="160" y="320" width="220" height="140" stroke="currentColor" className="text-accent" strokeWidth="1.5" />
-          <rect x="420" y="360" width="120" height="80" stroke="currentColor" className="text-accent-secondary" strokeWidth="1.5" />
-          <rect x="100" y="520" width="140" height="100" stroke="currentColor" className="text-border" strokeWidth="1.5" />
-          <rect x="280" y="540" width="200" height="110" stroke="currentColor" className="text-border" strokeWidth="1.5" />
-          <path
-            d="M170 240V320M380 270V320M270 460V520M480 440V540"
-            stroke="currentColor"
-            className="text-muted"
-            strokeWidth="1"
-            strokeDasharray="4 6"
-          />
-          <circle cx="170" cy="240" r="4" className="fill-accent" />
-          <circle cx="380" cy="270" r="4" className="fill-accent-secondary" />
-          <circle cx="270" cy="460" r="4" className="fill-accent" />
-          <circle cx="480" cy="440" r="4" className="fill-accent-secondary" />
-        </svg>
-      </div>
-
-      <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-6xl flex-col justify-center px-5 py-20 sm:px-8">
-        <div className="max-w-2xl">
-          <motion.div {...item(0.05)}>
-            <span className="inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
-              <span className="size-1.5 animate-pulse rounded-full bg-accent shadow-[0_0_10px] shadow-accent" />
+    <section id="top" className="border-b border-border pt-16" aria-labelledby="hero-name">
+      <div className="mx-auto max-w-5xl px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-20">
+        <div className="grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
+          <div className="order-2 md:order-1">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
+              <span className="size-1.5 rounded-full bg-accent" />
               Disponible para nuevas oportunidades
             </span>
-          </motion.div>
 
-          <motion.h1
-            id="hero-name"
-            className="mt-6 font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
-            {...item(0.12)}
-          >
-            <span className="text-gradient">{profile.name}</span>
-          </motion.h1>
-
-          <motion.p
-            className="mt-4 font-display text-xl text-muted sm:text-2xl"
-            {...item(0.2)}
-          >
-            {profile.role}
-          </motion.p>
-
-          <motion.p
-            className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
-            {...item(0.28)}
-          >
-            {profile.headline} {profile.summary}
-          </motion.p>
-
-          <motion.div className="mt-10 flex flex-wrap items-center gap-3" {...item(0.36)}>
-            <Button href="#projects">
-              Ver Proyectos
-              <ArrowDown className="size-4" />
-            </Button>
-            <Button href={profile.cvUrl} variant="secondary" download>
-              Descargar CV
-              <Download className="size-4" />
-            </Button>
-          </motion.div>
-
-          <motion.div className="mt-8 flex items-center gap-4" {...item(0.44)}>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl glass px-3 py-2 text-sm text-muted transition-colors hover:text-accent"
-              aria-label="LinkedIn"
+            <h1
+              id="hero-name"
+              className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl"
             >
-              <LinkedinIcon className="size-4" />
-              LinkedIn
-            </a>
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl glass px-3 py-2 text-sm text-muted transition-colors hover:text-accent"
-              aria-label="GitHub"
-            >
-              <GithubIcon className="size-4" />
-              GitHub
-            </a>
-          </motion.div>
+              {profile.name}
+            </h1>
+            <p className="mt-3 text-lg font-medium text-accent sm:text-xl">
+              {profile.role} <span className="text-subtle">·</span> {profile.tagline}
+            </p>
+
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              {profile.headline}
+            </p>
+
+            <p className="mt-5 inline-flex items-center gap-1.5 text-sm text-subtle">
+              <MapPin className="size-4" strokeWidth={1.75} />
+              {profile.location}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button href={profile.cvUrl} download>
+                Descargar CV
+                <Download className="size-4" />
+              </Button>
+              <Button href="#experience" variant="secondary">
+                Ver experiencia
+                <ArrowDown className="size-4" />
+              </Button>
+              <div className="flex items-center gap-2 sm:ml-2">
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:border-accent hover:text-accent"
+                >
+                  <LinkedinIcon className="size-4" />
+                </a>
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:border-accent hover:text-accent"
+                >
+                  <GithubIcon className="size-4" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <Avatar className="order-1 w-40 sm:w-48 md:order-2 md:w-60" />
         </div>
+
+        <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
+          {profile.stats.map((stat) => (
+            <div key={stat.label} className="bg-surface p-5">
+              <dt className="sr-only">{stat.label}</dt>
+              <dd>
+                <span className="block text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                  {stat.value}
+                </span>
+                <span className="mt-1 block text-xs leading-snug text-muted sm:text-sm">
+                  {stat.label}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

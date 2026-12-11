@@ -5,39 +5,58 @@ export type SkillCategory = {
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: "Backend / Lenguajes",
-    items: ["Java", "Spring Boot", "Go", "Node.js", "TypeScript"],
-  },
-  {
-    title: "Frontend",
-    items: ["Angular", "React", "Next.js", "HTML/Sass", "Tailwind CSS", "Flutter"],
-  },
-  {
-    title: "Datos & Cloud",
+    title: "Lenguajes y frameworks",
     items: [
-      "Oracle",
-      "PostgreSQL",
-      "MySQL",
+      "Java",
+      "Spring Boot",
+      "Go",
+      "TypeScript",
+      "Node.js",
+      "Angular",
+      "React",
+      "Flutter",
+    ],
+  },
+  {
+    title: "Arquitectura",
+    items: ["Microservicios", "API REST", "Event-driven", "Kafka", "Webhooks"],
+  },
+  {
+    title: "Datos",
+    items: ["SQL", "Oracle", "PostgreSQL", "MySQL"],
+  },
+  {
+    title: "Cloud y DevOps",
+    items: [
       "AWS",
       "OpenShift",
-      "Nullplatform",
       "Docker",
-      "Jenkins",
+      "CI/CD con Jenkins",
+      "Git",
       "Kong",
-      "Google Cloud",
+      "Nullplatform",
     ],
   },
   {
-    title: "Herramientas & Ecosistema",
+    title: "Calidad y observabilidad",
+    items: ["JUnit", "Mockito", "SonarQube", "New Relic"],
+  },
+  {
+    title: "Integraciones",
     items: [
-      "Kafka",
       "Braze",
-      "WhatsApp Meta",
+      "WhatsApp (Meta)",
       "Firebase",
-      "OAuth",
-      "New Relic",
-      "SonarQube",
       "Google Maps",
+      "OAuth",
+      "AWS Cognito",
     ],
   },
+];
+
+export const workStyle = [
+  "Scrum",
+  "Code review",
+  "Mentoring",
+  "IA para implementar, probar y documentar, con revisión propia",
 ];

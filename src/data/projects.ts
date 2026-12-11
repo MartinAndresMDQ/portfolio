@@ -1,44 +1,51 @@
 export type Project = {
   title: string;
+  context: string;
   description: string;
   tech: string[];
 };
 
 export const projects: Project[] = [
   {
-    title: "Plataforma multitenant de campañas de WhatsApp",
+    title: "Gateway de webhooks de WhatsApp",
+    context: "ITTI Digital · Grupo financiero",
     description:
-      "Desarrollé el flujo de gestión de templates de WhatsApp: creación desde un backoffice en React, procesamiento con Java y envío a Meta para aprobación. Un webhook en Go recibe las notificaciones de aprobación y habilita su uso en campañas multitenant para distintas empresas.",
-    tech: ["Java", "React", "Go", "WhatsApp Meta", "Multitenancy"],
+      "Gateway en Go que valida y rastrea de punta a punta ~1 millón de eventos diarios de WhatsApp (Meta), generados por campañas de más de 100.000 mensajes por día, para 22 empresas del grupo.",
+    tech: ["Go", "WhatsApp (Meta)", "Webhooks", "New Relic"],
   },
   {
-    title: "Oficina Virtual Multitenant — Rapipago",
+    title: "Modelo multiempresa de comunicaciones",
+    context: "ITTI Digital · Grupo financiero",
     description:
-      "Solución end-to-end para clientes adheridos a Rapipago. Desarrollé el backend en Java y el frontend en Angular con TypeScript para ofrecer a cada cliente un espacio virtual propio, integrado al ecosistema de pagos y preparado para operar con múltiples tenants.",
-    tech: ["Java", "Angular", "TypeScript", "Kafka", "APIs REST"],
+      "Modelo que permite a cada empresa del grupo gestionar sus propios templates, credenciales y campañas en Braze y WhatsApp sin depender del squad para cada cambio.",
+    tech: ["Braze", "WhatsApp (Meta)", "Multiempresa"],
   },
   {
-    title: "Sistema Financiero Gubernamental",
+    title: "Oficina Virtual",
+    context: "Gire S.A.",
     description:
-      "Backend de un sistema financiero para el sector público: APIs robustas, reportes con JasperReports, autenticación OAuth y operación continua sobre OpenShift.",
+      "Plataforma construida desde cero en microservicios y puesta en producción en 8 meses, con datos de usuarios y pagos protegidos mediante encriptación y autenticación con AWS Cognito y Google Auth.",
+    tech: ["Java 21", "Kafka", "Oracle", "PostgreSQL", "Node.js", "AWS Cognito"],
+  },
+  {
+    title: "Sistema financiero de Rentas de Córdoba",
+    context: "Kolektor · Sector público",
+    description:
+      "Backend financiero en producción con 80% de cobertura de tests y despliegues automatizados con Jenkins sobre OpenShift.",
     tech: ["Java", "Spring Boot", "Oracle", "JasperReports", "Jenkins", "OpenShift"],
   },
   {
-    title: "Plataforma de Pagos & Auth",
+    title: "Gestión en salud con datos en tiempo real",
+    context: "Sancor Salud",
     description:
-      "Soluciones full stack desde cero con Java 21 y Kafka, protegiendo datos sensibles con encriptación, AWS Cognito y Google Auth en Node.js.",
-    tech: ["Java 21", "Kafka", "Node.js", "AWS Cognito", "PostgreSQL", "Oracle"],
+      "Aplicación de gestión entregada de punta a punta con liderazgo técnico; frontend en Angular conectado por WebSocket que muestra datos de AS400 sin recargas manuales.",
+    tech: ["Angular", "TypeScript", "WebSocket", "AS400"],
   },
   {
-    title: "Automatización de aumentos de prestaciones",
+    title: "Geolocalización de puntos de atención",
+    context: "ITTI Digital · Centro de Ayuda",
     description:
-      "Plataforma para automatizar los aumentos de prestaciones y prácticas de prestadores de salud. Con la carga de datos esenciales, procesaba y actualizaba millones de registros en horas, reemplazando un proceso manual que podía llevar meses.",
-    tech: ["Java", "Angular", "TypeScript", "Automatización"],
-  },
-  {
-    title: "Plataforma online de juegos de mesa",
-    description:
-      "Proyecto personal para jugar juegos de mesa en línea, con una experiencia web desarrollada en React y servicios backend en Node.js.",
-    tech: ["React", "Node.js"],
+      "Buscador del punto de atención más cercano con Google Maps, disponible en la web y en la microapp del Centro de Ayuda.",
+    tech: ["Google Maps", "Microapp", "Web"],
   },
 ];

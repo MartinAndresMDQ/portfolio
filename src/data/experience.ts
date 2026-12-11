@@ -1,123 +1,116 @@
+export type Highlight = {
+  /** Resultado en negrita, al inicio de la frase. */
+  lead: string;
+  text: string;
+};
+
 export type ExperienceItem = {
   company: string;
   role: string;
   period: string;
   location: string;
-  summary: string;
-  highlights: string[];
+  summary?: string;
+  highlights: Highlight[];
   stack: string[];
 };
 
 export const experience: ExperienceItem[] = [
   {
     company: "ITTI Digital",
-    role: "Senior Full Stack Developer",
-    period: "Dic 2025 – Presente",
+    role: "Senior Software Engineer",
+    period: "Dic 2025 – Nov 2026",
     location: "Remoto",
     summary:
-      "Squad de Comunicaciones de un grupo financiero: orquestación de campañas, canales y operación del backoffice transaccional.",
+      "Squad de Comunicaciones de un grupo financiero (Braze, WhatsApp, backoffice transaccional).",
     highlights: [
-      "Integré el squad de Comunicaciones: Braze, backoffice transaccional y centros de ayuda para múltiples empresas del grupo.",
-      "Definí el modelo para que cada empresa opere sus comunicaciones: templates, credenciales, campañas y auditoría.",
-      "Desarrollé el flujo de templates de WhatsApp: creación en un backoffice React, procesamiento con Java y envío a Meta para aprobación.",
-      "Implementé en Go el webhook que recibe las notificaciones de aprobación de Meta y habilita los templates para campañas multitenant.",
-      "Evolucioné el envío de emails, la auditoría de campañas y el backoffice operativo de comunicaciones.",
-      "Resolví integraciones entre equipos e incidentes en Braze, backoffice y WhatsApp, con observabilidad en New Relic y despliegue en Nullplatform.",
-      "Acompañé al equipo con code reviews, mentoring y seguimiento en Scrum.",
+      {
+        lead: "22 empresas del grupo dejaron de depender del squad",
+        text: "para cada cambio de template, credencial o campaña, gracias al modelo multiempresa que definí.",
+      },
+      {
+        lead: "~1 millón de eventos diarios de WhatsApp (Meta) validados y rastreados",
+        text: "de punta a punta, generados por campañas de más de 100.000 mensajes por día, con el gateway de webhooks que diseñé y desarrollé en Go.",
+      },
+      {
+        lead: "Los clientes podían encontrar su punto de atención más cercano",
+        text: "desde la web y la microapp del Centro de Ayuda, con la geolocalización en Google Maps que implementé.",
+      },
+      {
+        lead: "Desbloqueé integraciones de otros equipos y resolví incidentes productivos",
+        text: "en Braze, WhatsApp y backoffice, con diagnóstico en New Relic y Nullplatform.",
+      },
+      {
+        lead: "5 desarrolladores mentoreados,",
+        text: "con code review en cada entrega para frenar errores antes de producción.",
+      },
     ],
-    stack: [
-      "Java",
-      "React",
-      "Go",
-      "Braze",
-      "WhatsApp Meta",
-      "Nullplatform",
-      "New Relic",
-    ],
+    stack: ["Go", "Java", "React", "Braze", "WhatsApp (Meta)", "Google Maps", "New Relic", "Nullplatform"],
   },
   {
     company: "Gire S.A.",
     role: "Full Stack Developer",
     period: "Abr 2024 – Nov 2025",
     location: "Remoto",
-    summary:
-      "Desarrollo full stack de una Oficina Virtual multitenant para clientes adheridos a Rapipago, además de soluciones para el ecosistema de pagos.",
     highlights: [
-      "Construí end-to-end una Oficina Virtual para clientes adheridos a Rapipago, con backend Java y frontend Angular/TypeScript.",
-      "Desarrollé la solución con una arquitectura multitenant para que distintos clientes operen desde espacios virtuales propios.",
-      "Construí soluciones full stack desde cero con Java 21, Kafka, APIs REST, Oracle y PostgreSQL, en coordinación con consultoras externas.",
-      "Implementé encriptación de datos sensibles y autenticación con AWS Cognito y Google Auth sobre Node.js.",
-      "Documenté la metodología de trabajo del equipo y estandaricé prácticas de desarrollo y entrega.",
-      "Trabajé codo a codo con DevOps en infraestructura AWS y OpenShift para llevar cambios a producción con trazabilidad.",
+      {
+        lead: "Oficina Virtual en producción en 8 meses,",
+        text: "construida desde cero en microservicios con Java 21, Kafka, Oracle y PostgreSQL, junto a consultoras externas.",
+      },
+      {
+        lead: "Datos de usuarios y pagos protegidos frente a accesos indebidos",
+        text: "con encriptación y autenticación AWS Cognito y Google Auth en servicios Node.js.",
+      },
     ],
-    stack: [
-      "Java 21",
-      "Angular",
-      "TypeScript",
-      "Kafka",
-      "Node.js",
-      "AWS Cognito",
-      "Google Auth",
-      "Oracle",
-      "PostgreSQL",
-      "OpenShift",
-      "AWS",
-      "Grafana",
-    ],
+    stack: ["Java 21", "Kafka", "Oracle", "PostgreSQL", "Node.js", "AWS Cognito", "Google Auth"],
   },
   {
-    company: "Kolektor / Trimix SRL",
+    company: "Kolektor (vía Trimix SRL)",
     role: "Desarrollador Backend",
     period: "Jun 2022 – Mar 2024",
     location: "Remoto",
-    summary:
-      "Backend de un sistema financiero gubernamental de alta criticidad, con foco en calidad, seguridad y operación continua.",
     highlights: [
-      "Construí el backend del sistema financiero gubernamental con Java, Spring Boot, Oracle y JasperReports.",
-      "Diseñé e implementé APIs y procesos de negocio para operación financiera confiable y auditable.",
-      "Aseguré calidad con JUnit, Mockito y prácticas de code review; autenticación con OAuth.",
-      "Participé del ciclo de entrega con Jenkins y despliegues en OpenShift bajo Scrum.",
+      {
+        lead: "Sistema financiero de Rentas de Córdoba en producción,",
+        text: "con backend en Java, Spring Boot, Oracle y JasperReports.",
+      },
+      {
+        lead: "Errores atrapados antes de llegar a producción:",
+        text: "80% de cobertura de tests con JUnit y Mockito, y despliegues automatizados con Jenkins en OpenShift.",
+      },
     ],
-    stack: [
-      "Java",
-      "Spring Boot",
-      "Oracle",
-      "JasperReports",
-      "JUnit",
-      "Mockito",
-      "OAuth",
-      "Jenkins",
-      "OpenShift",
-    ],
+    stack: ["Java", "Spring Boot", "Oracle", "JasperReports", "JUnit", "Mockito", "Jenkins", "OpenShift"],
   },
   {
-    company: "Sancor Salud / Trimix SRL",
-    role: "Desarrollador Frontend / Referente Técnico",
+    company: "Sancor Salud (vía Trimix SRL)",
+    role: "Desarrollador Frontend",
     period: "Nov 2019 – Jul 2022",
     location: "Remoto",
-    summary:
-      "Referente técnico en aplicaciones web de gestión y automatización de procesos de actualización de prestaciones para una empresa de salud.",
     highlights: [
-      "Lideré proyectos full stack de aplicaciones web de gestión para el dominio de salud.",
-      "Desarrollé una plataforma con Java y Angular para automatizar los aumentos de prestaciones y prácticas de prestadores.",
-      "Optimicé un proceso manual de meses: al cargar datos esenciales, la plataforma actualizaba millones de registros en horas.",
-      "Integré las aplicaciones a bases de datos y sistemas AS400, cuidando estabilidad y experiencia de usuario.",
-      "Actué como referente técnico: acompañamiento al equipo, definición de soluciones y trabajo ágil con Scrum.",
+      {
+        lead: "Aplicación de gestión en salud entregada de punta a punta",
+        text: "con liderazgo técnico, además de la evolución de una segunda aplicación.",
+      },
+      {
+        lead: "Datos de AS400 en tiempo real en pantalla, sin recargas manuales,",
+        text: "con un frontend en Angular conectado por WebSocket.",
+      },
     ],
-    stack: ["Java", "Angular", "TypeScript", "WebSockets", "AS400", "Scrum"],
+    stack: ["Angular", "TypeScript", "WebSocket", "AS400"],
   },
   {
-    company: "Sistemas MDQ",
+    company: "SistemasMDQ",
     role: "Desarrollador Full Stack",
     period: "Feb 2015 – Oct 2019",
     location: "Mar del Plata",
-    summary:
-      "Base de la carrera: aplicaciones web y de escritorio, evolución continua del frontend y operación de infraestructura.",
     highlights: [
-      "Creé aplicaciones web y de escritorio con Java, Spring Boot y Angular para clientes locales y regionales.",
-      "Evolucioné el frontend de Angular 2 a Angular 10, modernizando arquitectura y experiencia de usuario.",
-      "Administré servidores Linux, bases MySQL, backups y recursos en Google Cloud.",
-      "Asumí ownership end-to-end: desarrollo, despliegue, soporte y mejora continua de los sistemas en producción.",
+      {
+        lead: "Aplicaciones en producción sin quedar atadas a un framework obsoleto:",
+        text: "migré el frontend de Angular 2 a 10, versión por versión.",
+      },
+      {
+        lead: "Aplicaciones web y de escritorio entregadas",
+        text: "con Java, Spring Boot y Angular, más la infraestructura propia en Linux, MySQL y Google Cloud.",
+      },
     ],
     stack: ["Java", "Spring Boot", "Angular", "Linux", "MySQL", "Google Cloud"],
   },
